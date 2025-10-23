@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Treino — AgSUS (Completo 90 questões)</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#071228; --accent:#06b6d4; --accent2:#f97316; --text:#ecfeff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#021024 0%, #062134 100%);
+      color:var(--text);
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:20px;
+    }
+    .app{
+      width:980px;
+      max-width:100%;
+      background:rgba(255,255,255,0.03);
+      padding:26px;
+      border-radius:14px;
+      box-shadow:0 10px 40px rgba(2,6,23,0.7);
+    }
+    header{display:flex;align-items:center;gap:12px}
+    h1{font-size:20px;margin:0}
+    .meta{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px;margin-top:14px}
+    .question-number{font-weight:700}
+    .statement{font-size:26px;line-height:1.25;margin:14px 0;font-weight:600}
+    .btns{display:flex;gap:12px}
+    button{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-true{background:var(--accent);color:#002026}
+    .btn-false{background:var(--accent2);color:#1a0b00}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+    .small{font-size:13px;opacity:0.9}
+    .justif{margin-top:14px;padding:14px;background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(249,115,22,0.04));border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .footer{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+    .link{background:transparent;border:1px dashed rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--text)}
+    .nav{display:flex;gap:8px}
+    .big-text{font-size:44px}
+    .export{background:#13233a;color:var(--text);border-radius:8px;padding:8px 12px}
+    @media (max-width:800px){.statement{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Sistema de Treino AgSUS">
+    <header>
+      <div>
+        <h1>Sistema de Treino — AgSUS (90 questões)</h1>
+        <div class="small">Responda <strong>Certo</strong> ou <strong>Errado</strong> e veja justificativa imediata. Progresso salvo no navegador.</div>
+      </div>
+      <div class="meta">
+        <div class="small" id="score">Acertos: 0 | Erros: 0</div>
+        <button class="link" id="toggleFont">Texto Grande</button>
+      </div>
+    </header>
+
+    <section class="card" id="card">
+      <div class="question-number" id="qnum">Questão 1 / 90</div>
+      <div class="statement" id="statement"></div>
+
+      <div class="btns" style="margin-top:8px">
+        <button class="btn-true" id="btnTrue">CERTO</button>
+        <button class="btn-false" id="btnFalse">ERRADO</button>
+      </div>
+
+      <div class="controls">
+        <div class="nav" aria-label="Navegação">
+          <button class="link" id="prev">◀ Anterior</button>
+          <button class="link" id="next">Próxima ▶</button>
+          <button class="link" id="shuffle">🔀 Embaralhar</button>
+          <button class="link" id="reset">🔁 Resetar Progresso</button>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <button class="link" id="export">Exportar CSV</button>
+          <button class="link" id="download">Baixar HTML</button>
+        </div>
+      </div>
+
+      <div class="justif" id="justif" style="display:none"></div>
+
+      <div class="footer">
+        <div class="small">Conteúdo: Normativas AgSUS + Inovação Social, Gestão de Projetos, Metodologias Ágeis, Articulação Política, Office, Visualização de Dados, Lei 13.019/2014 e Lei 14.133/2021.</div>
+        <div class="small">Progresso salvo automaticamente no seu navegador.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 90 questões: 10 normativas + 10 x 8 temas = 90
+    const questions = [
+      // --- 10 perguntas Normativas AgSUS (Lei 13.958/2019, Resoluções 09/2024 e 06/2024, Código de Ética) ---
+      {id:1, group:'Normativas', statement:'A Lei nº 13.958/2019 autoriza a instituição da Agência Brasileira de Apoio à Gestão do SUS — AgSUS.', answer:true, justification:'Correto — a Lei 13.958/2019 prevê a criação da AgSUS para apoiar a execução de políticas do Programa Médicos pelo Brasil e outras ações.'},
+      {id:2, group:'Normativas', statement:'A AgSUS tem como foco apenas a atenção hospitalar, não atuando na atenção primária.', answer:false, justification:'Falso — a AgSUS enfatiza atenção primária, atenção especializada e saúde indígena, especialmente em áreas de difícil provimento.'},
+      {id:3, group:'Normativas', statement:'A Resolução nº 09/2024 aprovou o Código de Conduta e Ética da AgSUS, que inclui princípios de transparência e integridade.', answer:true, justification:'Correto — a Resolução 09/2024 institui o Código com diretrizes como conformidade legal, transparência, honestidade e colaboração.'},
+      {id:4, group:'Normativas', statement:'O Código de Conduta da AgSUS permite discriminação por opinião política no ambiente de trabalho.', answer:false, justification:'Falso — o Código prevê respeito, diversidade e não discriminação, promovendo oportunidades justas e equitativas.'},
+      {id:5, group:'Normativas', statement:'A Resolução nº 06/2024 estabelece a Política de Gestão de Pessoas da AgSUS com ênfase em ergonomia, educação corporativa e descanso.', answer:true, justification:'Correto — a política menciona práticas voltadas ao bem-viver do trabalhador, incluindo ergonomia, aprendizagem autodirigida e fruição do tempo livre.'},
+      {id:6, group:'Normativas', statement:'A Política de Gestão de Pessoas prioriza exclusivamente métricas financeiras em detrimento do bem-estar.', answer:false, justification:'Falso — além de resultados, a política valoriza bem-estar, cooperação, inovação e descanso.'},
+      {id:7, group:'Normativas', statement:'O Código de Ética da AgSUS requer observância do sigilo profissional nas áreas de atuação.', answer:true, justification:'Correto — o respeito ao sigilo profissional é uma das condutas esperadas para garantir qualidade no atendimento.'},
+      {id:8, group:'Normativas', statement:'As decisões dos Conselhos de Saúde são sempre homologadas automaticamente pelo chefe do poder executivo em cada esfera.', answer:false, justification:'Falso — embora o Conselho tenha caráter deliberativo, a relação com o poder executivo tem regras específicas; nem todas decisões são automaticamente homologadas sem processos legais.'},
+      {id:9, group:'Normativas', statement:'A AgSUS pode apoiar a incorporação de tecnologias assistenciais relacionadas às atenções primária e especializada.', answer:true, justification:'Correto — a lei prevê ênfase na incorporação de tecnologias assistenciais e de gestão.'},
+      {id:10, group:'Normativas', statement:'A Política de Gestão de Pessoas da AgSUS inclui a promoção da aprendizagem autodirigida como prática institucional.', answer:true, justification:'Correto — aprendizagem autodirigida e educação corporativa são itens explícitos na política.'},
+
+      // --- 10 perguntas Inovação Social ---
+      {id:11, group:'Inovação Social', statement:'Inovação social busca soluções colaborativas para problemas públicos, envolvendo a comunidade.', answer:true, justification:'Correto — inovação social foca impacto coletivo por meio de cocriação e participação comunitária.'},
+      {id:12, group:'Inovação Social', statement:'Projetos de inovação social devem priorizar lucro financeiro sobre impacto social.', answer:false, justification:'Falso — a essência da inovação social é o valor e impacto social, não o lucro como fim principal.'},
+      {id:13, group:'Inovação Social', statement:'A AgSUS pode utilizar laboratórios de inovação para testar intervenções em atenção primária.', answer:true, justification:'Correto — laboratórios e pilotos são ferramentas úteis para experimentar soluções antes de escalar.'},
+      {id:14, group:'Inovação Social', statement:'A participação dos usuários é irrelevante em iniciativas de inovação social.', answer:false, justification:'Falso — a participação de usuários e comunidades é central para legitimar e melhorar soluções.'},
+      {id:15, group:'Inovação Social', statement:'Parcerias entre AgSUS, ONGs e universidades podem acelerar inovação social na saúde.', answer:true, justification:'Correto — parcerias multissetoriais ampliam recursos, conhecimento e legitimidade.'},
+      {id:16, group:'Inovação Social', statement:'Experimentação rápida (prototipagem) é uma prática comum em inovação social.', answer:true, justification:'Correto — protótipos permitem testar hipóteses com baixo custo e iterar.'},
+      {id:17, group:'Inovação Social', statement:'Avaliação de impacto não é necessária para projetos de inovação social.', answer:false, justification:'Falso — avaliar impacto é crucial para saber se a solução funciona e merece escala.'},
+      {id:18, group:'Inovação Social', statement:'Iniciativas de inovação social devem considerar sustentabilidade e escalabilidade.', answer:true, justification:'Correto — para ampliar benefícios é necessário pensar em sustentabilidade financeira e operacional.'},
+      {id:19, group:'Inovação Social', statement:'Metodologias participativas (co-design) são incompatíveis com práticas institucionais.', answer:false, justification:'Falso — co-design pode e deve ser adaptado para uso institucional e normas públicas.'},
+      {id:20, group:'Inovação Social', statement:'Hackathons e desafios de inovação podem gerar ideias úteis para AgSUS.', answer:true, justification:'Correto — eventos bem planejados geram soluções práticas e envolvem stakeholders diversos.'},
+
+      // --- 10 perguntas Gestão de Projetos ---
+      {id:21, group:'Gestão de Projetos', statement:'Um projeto deve ter início e fim definidos e entregar resultados específicos.', answer:true, justification:'Correto — definição básica de projeto segundo práticas de gerenciamento.'},
+      {id:22, group:'Gestão de Projetos', statement:'Monitoramento de riscos é atividade secundária e pode ser ignorada.', answer:false, justification:'Falso — gestão de riscos é essencial para aumentar chance de sucesso.'},
+      {id:23, group:'Gestão de Projetos', statement:'A EAP (Estrutura Analítica do Projeto) facilita decompor entregas e tarefas.', answer:true, justification:'Correto — EAP ajuda a organizar o escopo em partes manejáveis.'},
+      {id:24, group:'Gestão de Projetos', statement:'RACI é uma matriz que define responsabilidades do projeto.', answer:true, justification:'Correto — RACI (Responsável, Aprovador, Consultado, Informado) clarifica papéis.'},
+      {id:25, group:'Gestão de Projetos', statement:'O cronograma não precisa ser atualizado após mudanças no projeto.', answer:false, justification:'Falso — o cronograma deve ser revisto quando há mudanças para manter controle.'},
+      {id:26, group:'Gestão de Projetos', statement:'Indicadores (KPIs) permitem avaliar desempenho e orientar ações corretivas.', answer:true, justification:'Correto — KPIs medem aspectos críticos e ajudam a tomar decisões.'},
+      {id:27, group:'Gestão de Projetos', statement:'Lições aprendidas são irrelevantes para a melhoria contínua.', answer:false, justification:'Falso — registrar lições é valioso para evitar erros repetidos.'},
+      {id:28, group:'Gestão de Projetos', statement:'Alinhamento com o planejamento estratégico da organização é importante.', answer:true, justification:'Correto — projetos convergentes com estratégia geram mais valor institucional.'},
+      {id:29, group:'Gestão de Projetos', statement:'A gestão de stakeholders é apenas uma formalidade.', answer:false, justification:'Falso — engajar stakeholders é parte crítica para aceitação e recursos.'},
+      {id:30, group:'Gestão de Projetos', statement:'Cronogramas com marcos ajudam a identificar entregas chave no projeto.', answer:true, justification:'Correto — marcos são pontos de verificação importantes para o controle.'},
+
+      // --- 10 perguntas Metodologias Ágeis ---
+      {id:31, group:'Metodologias Ágeis', statement:'Metodologias ágeis priorizam entregas incrementais e feedbacks rápidos.', answer:true, justification:'Correto — princípio fundamental do manifesto ágil.'},
+      {id:32, group:'Metodologias Ágeis', statement:'Scrum usa sprints curtos e um Product Backlog priorizado.', answer:true, justification:'Correto — estrutura típica do Scrum.'},
+      {id:33, group:'Metodologias Ágeis', statement:'Kanban limita o trabalho em progresso e visualiza fluxo.', answer:true, justification:'Correto — Kanban foca no fluxo e limite WIP (work in progress).'},
+      {id:34, group:'Metodologias Ágeis', statement:'Em métodos ágeis, documentação extensa é sempre preferida.', answer:false, justification:'Falso — ágil valoriza software/entrega e colaboração; documentação adequada, não excessiva.'},
+      {id:35, group:'Metodologias Ágeis', statement:'O papel do Scrum Master é facilitar o processo e remover impedimentos.', answer:true, justification:'Correto — o Scrum Master é um facilitador do time.'},
+      {id:36, group:'Metodologias Ágeis', statement:'Daily meeting deve durar aproximadamente 15 minutos.', answer:true, justification:'Correto — reuniões diárias curtas mantêm sincronização sem burocracia.'},
+      {id:37, group:'Metodologias Ágeis', statement:'Sprints permitem incorporar mudanças frequentes sem revisão.', answer:false, justification:'Falso — mudanças são aceitas, mas requerem priorização e revisão do backlog.'},
+      {id:38, group:'Metodologias Ágeis', statement:'Retrospectivas são usadas para melhoria contínua da equipe.', answer:true, justification:'Correto — retrospectives identificam melhorias de processo.'},
+      {id:39, group:'Metodologias Ágeis', statement:'O Product Owner é responsável por maximizar o valor do produto.', answer:true, justification:'Correto — prioriza o backlog e representa stakeholders.'},
+      {id:40, group:'Metodologias Ágeis', statement:'Testes contínuos e integração são práticas compatíveis com agile.', answer:true, justification:'Correto — integração contínua e testes automatizados apoiam entregas frequentes.'},
+
+      // --- 10 perguntas Articulação Política ---
+      {id:41, group:'Articulação Política', statement:'Articulação política é essencial para implementar políticas de saúde em diferentes esferas.', answer:true, justification:'Correto — coordenação entre níveis federativos e atores locais é necessária.'},
+      {id:42, group:'Articulação Política', statement:'Comunicação clara e transparente facilita consensos e parcerias.', answer:true, justification:'Correto — transparência aumenta legitimidade e confiança.'},
+      {id:43, group:'Articulação Política', statement:'Negociação e conciliação são habilidades importantes para gestores públicos.', answer:true, justification:'Correto — articulação depende de negociação para conciliar interesses.'},
+      {id:44, group:'Articulação Política', statement:'Articular sem base técnica é tão eficaz quanto com evidências.', answer:false, justification:'Falso — decisões sem evidência tendem a ter menor eficácia e legitimidade.'},
+      {id:45, group:'Articulação Política', statement:'A AgSUS deve integrar secretarias estaduais e municipais para fortalecer ações locais.', answer:true, justification:'Correto — cooperação federativa faz parte da atuação da AgSUS.'},
+      {id:46, group:'Articulação Política', statement:'Mapear atores e interesses é dispensável para articular políticas.', answer:false, justification:'Falso — mapeamento é ferramenta básica para estratégia de articulação.'},
+      {id:47, group:'Articulação Política', statement:'A escuta ativa de comunidades melhora aderência das intervenções.', answer:true, justification:'Correto — escuta amplia adesão e ajusta soluções à realidade local.'},
+      {id:48, group:'Articulação Política', statement:'Alianças com organizações da sociedade civil podem fortalecer execução local.', answer:true, justification:'Correto — OSCs ampliam capacidade de execução e acesso.'},
+      {id:49, group:'Articulação Política', statement:'Documentar acordos e responsabilidades não é necessário.', answer:false, justification:'Falso — documentação assegura responsabilidade e acompanhamento.'},
+      {id:50, group:'Articulação Política', statement:'Comunicação institucional alinhada previne ruídos e conflitos entre parceiros.', answer:true, justification:'Correto — mensagens claras reduzem mal-entendidos e ajudam coordenação.'},
+
+      // --- 10 perguntas Edição de Textos, Planilhas e Apresentações (MS Office) ---
+      {id:51, group:'MS Office', statement:'O Word possui ferramenta de Controle de Alterações para revisão colaborativa.', answer:true, justification:'Correto — Controlar Alterações registra inserções, exclusões e formatações.'},
+      {id:52, group:'MS Office', statement:'No Excel, a função PROCV é usada para procurar valores em tabelas.', answer:true, justification:'Correto — PROCV (VLOOKUP) busca verticalmente; em versões mais recentes PROCX é mais flexível.'},
+      {id:53, group:'MS Office', statement:'PowerPoint não permite inserir vídeos nas apresentações.', answer:false, justification:'Falso — PowerPoint permite inserir vídeos e áudios.'},
+      {id:54, group:'MS Office', statement:'Excel permite proteção por senha em planilhas.', answer:true, justification:'Correto — é possível proteger planilha e pasta de trabalho.'},
+      {id:55, group:'MS Office', statement:'O Word gera sumário automático com base em estilos de título.', answer:true, justification:'Correto — usando estilos Heading o sumário é gerado automaticamente.'},
+      {id:56, group:'MS Office', statement:'Atalhos como Ctrl+C e Ctrl+V não funcionam no Office Online.', answer:false, justification:'Falso — atalhos básicos funcionam também no Office em nuvem.'},
+      {id:57, group:'MS Office', statement:'Tabelas dinâmicas do Excel são úteis para sumarizar grandes volumes de dados.', answer:true, justification:'Correto — PivotTables resumem, filtram e agregam dados eficientemente.'},
+      {id:58, group:'MS Office', statement:'No PowerPoint, usar slides muito carregados melhora a compreensão.', answer:false, justification:'Falso — clareza e concisão melhoram a compreensão; evite excesso de texto.'},
+      {id:59, group:'MS Office', statement:'É possível colaborar em tempo real em arquivos do Office 365.', answer:true, justification:'Correto — edição simultânea é suportada via nuvem.'},
+      {id:60, group:'MS Office', statement:'Gráficos do Excel podem ser copiados para o PowerPoint mantendo vínculo dinâmico.', answer:true, justification:'Correto — é possível colar vinculando os dados para atualização automática.'},
+
+      // --- 10 perguntas Ferramentas de Visualização de Dados ---
+      {id:61, group:'Visualização', statement:'Power BI e Tableau são ferramentas que facilitam dashboards para gestores de saúde.', answer:true, justification:'Correto — permitem agregação, visualização e exploração de dados.'},
+      {id:62, group:'Visualização', statement:'Dashboards bem construídos ajudam decisões e monitoramento de indicadores.', answer:true, justification:'Correto — dashboards transformam dados em insights acionáveis.'},
+      {id:63, group:'Visualização', statement:'Visualizações mal feitas não influenciam nas decisões.', answer:false, justification:'Falso — visualizações ruins podem distorcer interpretações e prejudicar decisões.'},
+      {id:64, group:'Visualização', statement:'Mapas (georreferenciamento) são úteis para analisar distribuição de serviços de saúde.', answer:true, justification:'Correto — mapas mostram padrões espaciais e desigualdades de acesso.'},
+      {id:65, group:'Visualização', statement:'Gráficos de linha são adequados para mostrar tendências ao longo do tempo.', answer:true, justification:'Correto — linhas mostram evolução temporal clara.'},
+      {id:66, group:'Visualização', statement:'Gráficos de pizza são ideais para comparar muitas séries ao longo do tempo.', answer:false, justification:'Falso — pizza é para proporções em um momento, não séries temporais.'},
+      {id:67, group:'Visualização', statement:'Interatividade (filtros, drill-down) enriquece dashboards.', answer:true, justification:'Correto — permite exploração detalhada conforme necessidade do usuário.'},
+      {id:68, group:'Visualização', statement:'Escolher escalas e eixos apropriados é irrelevante para interpretação.', answer:false, justification:'Falso — eixos mal escolhidos podem distorcer a leitura dos dados.'},
+      {id:69, group:'Visualização', statement:'Power BI integra bem dados de Excel e bases SQL.', answer:true, justification:'Correto — integra múltiplas fontes para modelagem e visualização.'},
+      {id:70, group:'Visualização', statement:'Visualizações devem sempre priorizar estética sobre clareza.', answer:false, justification:'Falso — clareza e precisão são prioritárias; estética ajuda, mas não substitui.'},
+
+      // --- 10 perguntas Lei 13.019/2014 (Marco Regulatório das OSCs) ---
+      {id:71, group:'Lei 13.019/2014', statement:'A Lei 13.019/2014 regula parcerias entre administração pública e organizações da sociedade civil (OSCs).', answer:true, justification:'Correto — é o marco regulatório que disciplina essas parcerias.'},
+      {id:72, group:'Lei 13.019/2014', statement:'Termo de colaboração é aplicável quando a execução da ação será compartilhada entre poder público e OSC.', answer:true, justification:'Correto — termo de colaboração envolve cooperação e coexecução.'},
+      {id:73, group:'Lei 13.019/2014', statement:'A lei dispensa a prestação de contas por parte das OSCs parceiras.', answer:false, justification:'Falso — a lei exige prestação de contas e transparência na aplicação dos recursos.'},
+      {id:74, group:'Lei 13.019/2014', statement:'Chamamento público é instrumento previsto para selecionar OSCs em condições de isonomia.', answer:true, justification:'Correto — chamamento público garante seleção pública e isonômica.'},
+      {id:75, group:'Lei 13.019/2014', statement:'Os instrumentos de parceria não se aplicam a entidades sem fins lucrativos.', answer:false, justification:'Falso — a lei regula parcerias com entidades sem fins lucrativos (OSCs).'},
+      {id:76, group:'Lei 13.019/2014', statement:'Plano de trabalho com metas e indicadores é requisito para formalizar parcerias.', answer:true, justification:'Correto — estabelece metas, prazos e indicadores para acompanhamento.'},
+      {id:77, group:'Lei 13.019/2014', statement:'O controle social e a transparência são princípios exigidos na lei.', answer:true, justification:'Correto — participação social e publicidade são exigências da lei.'},
+      {id:78, group:'Lei 13.019/2014', statement:'Termo de fomento é utilizado quando a iniciativa parte do poder público exclusivamente.', answer:false, justification:'Falso — termo de fomento geralmente apoia iniciativas propostas pela OSC; termo de colaboração envolve coexecução.'},
+      {id:79, group:'Lei 13.019/2014', statement:'A legislação permite transferências de recursos mediante critérios técnicos e publicidade.', answer:true, justification:'Correto — transferências devem seguir critérios objetivos, com transparência.'},
+      {id:80, group:'Lei 13.019/2014', statement:'Comprovação financeira em parcerias pode ser feita por meios formais como notas fiscais.', answer:true, justification:'Correto — documentos fiscais e relatórios são usados para prestação de contas.'},
+
+      // --- 10 perguntas Lei 14.133/2021 (Nova Lei de Licitações) ---
+      {id:81, group:'Lei 14.133/2021', statement:'A Lei 14.133/2021 é a nova lei de licitações que moderniza regras de contratações públicas.', answer:true, justification:'Correto — é a nova legislação que substitui progressivamente normas anteriores.'},
+      {id:82, group:'Lei 14.133/2021', statement:'Diálogo competitivo é uma modalidade prevista na nova lei para contratações complexas.', answer:true, justification:'Correto — modalidade que permite diálogo com licitantes em projetos complexos.'},
+      {id:83, group:'Lei 14.133/2021', statement:'Planejamento e a fase preparatória são dispensáveis segundo a nova lei.', answer:false, justification:'Falso — a fase preparatória e o planejamento são enfatizados para gestão eficiente das contratações.'},
+      {id:84, group:'Lei 14.133/2021', statement:'Critério de julgamento técnica e preço é aceito na nova lei.', answer:true, justification:'Correto — a lei prevê diversos critérios, inclusive técnica e preço combinados.'},
+      {id:85, group:'Lei 14.133/2021', statement:'O pregão foi abolido pela Lei 14.133/2021.', answer:false, justification:'Falso — o pregão foi mantido como modalidade aplicável em diversos casos.'},
+      {id:86, group:'Lei 14.133/2021', statement:'Contratações diretas devem ser justificadas e publicadas para garantir transparência.', answer:true, justification:'Correto — a lei exige motivos e publicidade para contratações diretas.'},
+      {id:87, group:'Lei 14.133/2021', statement:'A nova lei prevê a figura do agente de contratação responsável pelo procedimento.', answer:true, justification:'Correto — a lei introduz mecanismos de governança, incluindo o agente de contratação.'},
+      {id:88, group:'Lei 14.133/2021', statement:'Não existem limites ou condições para dispensa de licitação na nova lei.', answer:false, justification:'Falso — existem hipóteses e limites rigorosos para dispensa e inexigibilidade.'},
+      {id:89, group:'Lei 14.133/2021', statement:'O uso de recursos digitais e plataformas eletrônicas é incentivado pela lei.', answer:true, justification:'Correto — a lei incentiva contratação eletrônica e modernização de processos.'},
+      {id:90, group:'Lei 14.133/2021', statement:'O Plano Anual de Contratações é um instrumento ligado ao planejamento previsto na nova lei.', answer:true, justification:'Correto — o planejamento anual orienta as contratações e prioridades.'}
+    ];
+
+    // App state
+    let idx = 0;
+    const KEY = 'agsus_trainer_v2';
+    let score = {correct:0, wrong:0};
+
+    // Elements
+    const statementEl = document.getElementById('statement');
+    const qnumEl = document.getElementById('qnum');
+    const justifEl = document.getElementById('justif');
+    const scoreEl = document.getElementById('score');
+    const btnTrue = document.getElementById('btnTrue');
+    const btnFalse = document.getElementById('btnFalse');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const shuffleBtn = document.getElementById('shuffle');
+    const resetBtn = document.getElementById('reset');
+    const exportBtn = document.getElementById('export');
+    const downloadBtn = document.getElementById('download');
+    const toggleFontBtn = document.getElementById('toggleFont');
+
+    // Load progress (answers and score)
+    function load(){
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        try{
+          const st = JSON.parse(raw);
+          idx = typeof st.idx === 'number' ? st.idx : 0;
+          score = st.score || {correct:0,wrong:0};
+          const ans = st.answers || {};
+          questions.forEach(q=>{ q.userAnswer = ans[q.id] ?? null });
+        } catch(e){
+          console.warn('Erro ao carregar progresso:', e);
+        }
+      } else {
+        // initialize userAnswer null
+        questions.forEach(q=>q.userAnswer = null);
+      }
+    }
+
+    // Save progress
+    function save(){
+      const answers = {};
+      questions.forEach(q=>{ if(q.userAnswer !== null && q.userAnswer !== undefined) answers[q.id] = q.userAnswer; });
+      localStorage.setItem(KEY, JSON.stringify({idx, score, answers}));
+    }
+
+    // Render current question
+    function render(){
+      const q = questions[idx];
+      qnumEl.textContent = `Questão ${idx+1} / ${questions.length} — (${q.group})`;
+      statementEl.textContent = q.statement;
+      scoreEl.textContent = `Acertos: ${score.correct} | Erros: ${score.wrong}`;
+      if(q.userAnswer !== null && q.userAnswer !== undefined){
+        const isCorrect = q.userAnswer === q.answer;
+        showJustification(isCorrect, q.justification);
+      } else {
+        hideJustification();
+      }
+    }
+
+    function showJustification(isCorrect, text){
+      justifEl.style.display = 'block';
+      justifEl.innerHTML = `<strong>${isCorrect ? 'Correto' : 'Incorreto'}</strong> — ${text}`;
+    }
+    function hideJustification(){
+      justifEl.style.display = 'none';
+      justifEl.innerHTML = '';
+    }
+
+    function answer(chosen){
+      const q = questions[idx];
+      const wasAnswered = q.userAnswer !== null && q.userAnswer !== undefined;
+      const correctNow = chosen === q.answer;
+
+      if(!wasAnswered){
+        if(correctNow) score.correct++; else score.wrong++;
+      } else {
+        // user is changing answer: adjust previous counts
+        if(q.userAnswer === q.answer && !correctNow){ score.correct--; score.wrong++; }
+        else if(q.userAnswer !== q.answer && correctNow){ score.wrong--; score.correct++; }
+      }
+      q.userAnswer = chosen;
+      showJustification(correctNow, q.justification);
+      save();
+      render();
+    }
+
+    // Navigation functions
+    btnTrue.addEventListener('click', ()=> answer(true));
+    btnFalse.addEventListener('click', ()=> answer(false));
+    nextBtn.addEventListener('click', ()=> { idx = (idx + 1) % questions.length; render(); save(); });
+    prevBtn.addEventListener('click', ()=> { idx = (idx - 1 + questions.length) % questions.length; render(); save(); });
+    shuffleBtn.addEventListener('click', ()=> {
+      // Fisher-Yates shuffle but keep answered state with question objects
+      for(let i = questions.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+      }
+      idx = 0;
+      render();
+      save();
+    });
+    resetBtn.addEventListener('click', ()=> {
+      if(confirm('Deseja resetar TODO o progresso (respostas e pontuação)?')){
+        questions.forEach(q=>{ q.userAnswer = null; });
+        score = {correct:0, wrong:0};
+        idx = 0;
+        save();
+        render();
+      }
+    });
+
+    // Export CSV of progress
+    exportBtn.addEventListener('click', ()=> {
+      const rows = [['Prova/Grupo','QuestãoID','Enunciado','Resposta do Usuário','Gabarito (Certo=1)','Justificativa']];
+      questions.forEach(q => {
+        const user = q.userAnswer === null ? '' : (q.userAnswer ? 'Certo' : 'Errado');
+        const gabarito = q.answer ? 'Certo' : 'Errado';
+        rows.push([q.group, q.id, q.statement, user, gabarito, q.justification]);
+      });
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'progresso_agsus_90questoes.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Download current page as HTML (simple snapshot)
+    downloadBtn.addEventListener('click', ()=> {
+      const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Sistema_Treino_AgSUS_90.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Toggle big font for statement
+    toggleFontBtn.addEventListener('click', ()=> {
+      statementEl.classList.toggle('big-text');
+      toggleFontBtn.textContent = statementEl.classList.contains('big-text') ? 'Texto Normal' : 'Texto Grande';
+    });
+
+    // Initialize
+    load();
+    render();
+
+    // Keyboard navigation: Left/Right for prev/next, C for certo, E for errado
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight') { nextBtn.click(); }
+      if(e.key === 'ArrowLeft') { prevBtn.click(); }
+      if(e.key === 'c' || e.key === 'C') { btnTrue.click(); }
+      if(e.key === 'e' || e.key === 'E') { btnFalse.click(); }
+    });
+  </script>
+</body>
+</html>
